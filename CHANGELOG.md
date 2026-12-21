@@ -9,7 +9,6 @@ SemVer.
 
 ### Новые возможности
 
-* route server catalog requests internally and consume verified releases ([bec85b0](https://github.com/YaroslavTaranich/monino-tools-user/commit/bec85b0a87e4e5ed0457a2f1db913a056b58bb39))
 * route server catalog requests internally and consume verified releases ([7bb4b74](https://github.com/YaroslavTaranich/monino-tools-user/commit/7bb4b745142483f9473ba5809ad0309cfc64f74c))
 
 ## [2.1.0](https://github.com/YaroslavTaranich/monino-tools-user/compare/v2.0.1...v2.1.0) (2026-09-20)
