@@ -34,3 +34,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## API каталога
+
+При сборке задайте `NEXT_PUBLIC_API_URL` с публичным адресом API. Из него
+формируются ссылки изображений, включая обложки и связанные инструменты.
+В окружении серверного процесса можно задать `INTERNAL_API_URL`, например
+`http://api:3000/` в приватной сети Compose. Без него SSR использует
+публичный адрес. Для изолированной сборки Dockerfile направляет запросы
+генерации параметров на loopback. Этот адрес не сохраняется в runtime.
+
+Проверка выбора адресов и расчёта цены без запросов в сеть
+
+```sh
+node --test utils/*.test.cjs services/api/*.test.cjs
+```
