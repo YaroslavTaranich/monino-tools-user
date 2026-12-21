@@ -32,4 +32,9 @@ jobs:
         run: |
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
           test "$GITHUB_REF_NAME" = "v$PACKAGE_VERSION"
+      - run: node --test utils/*.test.cjs services/api/*.test.cjs
       - run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/
+          INTERNAL_API_URL: http://127.0.0.1:1/
+      - run: npx --no-install tsc --noEmit

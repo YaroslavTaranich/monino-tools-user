@@ -1,11 +1,11 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
+const API_URL = withSlash(process.env.NEXT_PUBLIC_API_URL || '/');
 
-const makeUrl = (url: string[]) => (
-  // process.env.NODE_ENV === 'production'
-  // ? 'http://api/proxy'
-  // :
-  API_URL + url.join('/')
-);
+// Only server requests may use the private Compose address.
+const makeUrl = (path: string) => {
+  const internal = typeof window === 'undefined' && process.env.INTERNAL_API_URL;
+  return (internal ? withSlash(internal) : API_URL) + path;
+};
 
 interface IDates {
   createdAt: string;
@@ -79,7 +79,7 @@ export interface ITool extends IDates {
 }
 
 export const getAllCategories = async () => {
-  const res = await fetch(makeUrl(['category']));
+  const res = await fetch(makeUrl('category'));
 
   if (!res.ok) {
     throw new Error('Не удалось загрузить категории');
@@ -94,7 +94,7 @@ export const getAllCategories = async () => {
 };
 
 export const getAllTools = async () => {
-  const res = await fetch(makeUrl(['tools']));
+  const res = await fetch(makeUrl('tools'));
 
   if (!res.ok) {
     throw new Error('Не удалось загрузить инструменты');
