@@ -4,6 +4,14 @@
 основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии следуют
 SemVer.
 
+## [2.2.1](https://github.com/YaroslavTaranich/monino-tools-user/compare/v2.2.0...v2.2.1) (2026-12-31)
+
+
+### Производительность
+
+* **delivery:** load the map when the delivery section enters the viewport ([aa8c3d8](https://github.com/YaroslavTaranich/monino-tools-user/commit/aa8c3d8b232adf6d1235ced7e554e7f77cb486cd))
+* **delivery:** load the map when the delivery section enters the viewport ([50d32c7](https://github.com/YaroslavTaranich/monino-tools-user/commit/50d32c7f054a8bc57ede89c43d8def1c0bc9ec7d))
+
 ## [2.2.0](https://github.com/YaroslavTaranich/monino-tools-user/compare/v2.1.0...v2.2.0) (2026-12-21)
 
 
