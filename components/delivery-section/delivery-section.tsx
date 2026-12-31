@@ -1,4 +1,5 @@
 import { Title } from '../UI';
+import DeliveryMap from './delivery-map';
 import styles from './delivery-section.module.scss';
 
 function DeliverySection() {
@@ -38,13 +39,7 @@ function DeliverySection() {
             </span>
           </li>
         </ul>
-        <iframe
-          src="https://yandex.ru/map-widget/v1/?um=constructor%3Abafc30a58065f10b8416e37beeba041c019975bfdd91bde418a9b2e7296a5edc&amp;source=constructor"
-          width="100%"
-          height="400"
-          frameBorder="0"
-          title="карта доставки"
-        />
+        <DeliveryMap />
       </div>
     </div>
   );
